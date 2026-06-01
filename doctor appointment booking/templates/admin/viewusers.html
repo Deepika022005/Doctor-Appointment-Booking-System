@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Users</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/adminstyle.css') }}">
+</head>
+<body>
+
+<div class="admin-page">
+
+    <div class="table-card">
+
+        <h1>All Users</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{u[0]}}</td>
+                    <td>{{u[1]}}</td>
+                    <td>{{u[2]}}</td>
+                    <td>{{u[3]}}</td>
+                    <td>{{u[4]}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/admindashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

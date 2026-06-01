@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Doctor</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/adminstyle.css') }}">
+</head>
+<body class="admin-page">
+
+<div class="admin-card">
+    <h1>Add Doctor</h1>
+
+    <form action="/admin/add_doctors" method="POST">
+
+        <input name="id" type="text" placeholder="Doctor ID" required>
+        <input name="name" type="text" placeholder="Doctor Name" required>
+        <input name="speciality" type="text" placeholder="Speciality" required>
+        <input name="experience" type="number" placeholder="Experience" required>
+        <input name="password" type="password" placeholder="Password" required>
+
+        <button type="submit">Add Doctor</button>
+    </form>
+
+    <a href="/admindashboard" class="back-btn">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

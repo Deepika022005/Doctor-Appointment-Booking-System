@@ -1,0 +1,30 @@
+{% extends "admin/edit.html" %}
+{% block title %}Edit Doctor{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+    <div class="admin-card">
+
+        <h2>Edit Doctor</h2>
+
+        <form method="POST">
+
+            <label>Name</label><br>
+            <input name="name" value="{{ doctor[1] }}"><br><br>
+
+            <label>Speciality</label><br>
+            <input name="speciality" value="{{ doctor[2] }}"><br><br>
+
+            <label>Experience</label><br>
+            <input name="experience" value="{{ doctor[3] }}"><br><br>
+
+            <label>Password</label><br>
+            <input name="password" value="{{ doctor[4] }}"><br><br>
+
+            <button type="submit">Update Doctor</button>
+
+        </form>
+        <a href="/admindashboard" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

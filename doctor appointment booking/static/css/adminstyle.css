@@ -1,0 +1,311 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+/* ===== ADMIN DASHBOARD PAGE*/
+
+.dashboard-page{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image:url("../image/ADimg02.jpg");
+    background-size:cover;
+    background-position:center;
+    position: relative;
+
+}
+
+/* Dark overlay */
+.dashboard-page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    
+
+}
+
+/* Glass Card */
+.dashboard-card{
+    position:relative;
+    z-index:1;
+    width:720px;
+    padding:80px 70px;
+    border-radius:25px;
+    text-align:center;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+/* Title */
+.dashboard-card h1{
+    color:white;
+    margin-bottom:40px;
+    font-size:35px;
+}
+
+/* Button layout */
+.dashboard-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+/* Buttons */
+.dashboard-buttons button{
+    padding:18px;
+    font-size:19px;
+    border:none;
+    border-radius:35px;
+    width:100%;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    background:linear-gradient(45deg,#49c6ff,#ff6a88);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Hover */
+.dashboard-buttons button:hover{
+    transform:scale(1.08);
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+/*----------ADD DOCTOR / ADD DISEASE PAGE--------*/
+
+.admin-page{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("../image/ADimg02.jpg") center/cover;
+}
+
+/* Glass Form Card */
+.admin-card{
+    width:700px;
+    padding:60px 60px;;
+    border-radius:30px;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(12px);
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+.admin-card h1{
+    color:white;
+    margin-bottom:35px;
+}
+
+.admin-card input,
+.admin-card textarea{
+    width:100%;
+    padding:18px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    font-size: 22px;
+}
+
+.admin-card button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#49c6ff,#ff6a88);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.back-btn{
+    display:block;
+    width:230px;
+    margin:25px auto;
+    padding:12px;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+    font-size:20px;
+}
+/*---------(SHOW DOCTOR / SHOW DISEASE)---------*/
+
+.table-card{
+    width:80%;
+    padding:50px 40px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(12px);
+    max-height: 750px;
+    overflow-y: auto;
+}
+
+.table-card h1{
+    color:white;
+    text-align:center;
+    margin-bottom:20px;
+    
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th, td{
+    padding:18px;
+    text-align:center;
+    font-size:23px;   /* table font size increase */
+}
+
+th{
+    background:#ff6a88;
+    color:white;
+    font-size:24px;   /* heading font bigger */
+    letter-spacing:1px;
+}
+
+.table-card h1{
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+    font-size:40px;   /* title bigger */
+}
+
+th{
+    background:#ff6a88;
+    color:white;
+}
+
+/*--------- SCROLLBAR DESIGN ---------*/
+.table-card::-webkit-scrollbar{
+    width:10px;
+}
+
+.table-card::-webkit-scrollbar-thumb{
+    border-radius:10px;
+}
+/*--------ADMIN DASHBOARD--------*/
+
+.dashboard-page{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("../image/ADimg02.jpg") center/cover;
+    position:relative;
+}
+
+/* Dark overlay */
+.dashboard-page::before{
+    content:"";
+    position:absolute;
+    inset:0;
+}
+
+/* Glass Card */
+.dashboard-card{
+    position:relative;
+    z-index:1;
+    width:790px;
+    padding:90px 80px;
+    border-radius:25px;
+    text-align:center;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+}
+
+/* Title */
+.dashboard-card h1{
+    color:white;
+    margin-bottom:50px;
+    font-size:40px;
+}
+
+/* Button layout */
+.dashboard-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+/* Buttons */
+.dashboard-buttons button{
+    padding:18px;
+    font-size:22px;
+    border:none;
+    border-radius:35px;
+    width:100%;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+    background:linear-gradient(45deg,#49c6ff,#ff6a88);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.dashboard-buttons button:hover{
+    transform:scale(1.08);
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+/* LOGOUT BUTTON */
+.logout-space{
+    margin-top:20px;
+}
+
+.logout-btn{
+    padding:18px;
+    font-size:28px;
+    border:none;
+    border-radius:35px;
+    width:100%;
+    color:#333;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ffffff,#eaeaea);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.logout-btn:hover{
+    transform:scale(1.08);
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    color:white;
+}
+
+.logout-btn:active{
+    transform:scale(0.92);
+}
+
+/* -------- EDIT PAGE -------- */
+
+.admin-card h2{
+    font-size:38px;
+    color:white;
+    margin-bottom:25px;
+}
+
+.admin-card label{
+    font-size:22px;
+    color:white;
+    font-weight:600;
+    display:block;
+    text-align:left;
+    margin-top:10px;
+}
+
+.admin-card input{
+    font-size:20px;
+}
+
+.admin-card button{
+    font-size:23px;
+    margin-top:15px;
+}

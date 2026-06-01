@@ -1,0 +1,22 @@
+{% extends "user/base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+
+<div class="form">
+    <form action="{{ url_for('adminlogin') }}" method="POST" autocomplete="off">
+
+        <h1>Admin Login</h1><br>
+
+        <label for="uname">Username</label>
+        <input id="uname" type="text" name="username" autocomplete="off" required><br><br>
+    
+        <label for="pwd">Password</label>
+        <input id="pwd" type="password" name="password" autocomplete="new-password" required><br><br>
+
+        <button type="submit" id="submit">Submit</button><br><br>
+
+    </form>
+</div>
+
+{% endblock %}

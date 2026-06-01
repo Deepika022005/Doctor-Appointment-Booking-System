@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Disease</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/adminstyle.css') }}">
+</head>
+<body class="admin-page">
+
+<div class="admin-card">
+    <h1>Add Disease</h1>
+
+    <form method="POST">
+        
+        <input name="name" type="text" placeholder="Disease Name">
+        <textarea name="symptom" placeholder="Symptoms"></textarea>
+        <input name="specialist" placeholder="Specialist">
+
+        <button type="submit">Add Disease</button>
+    </form>
+
+    <a href="/admindashboard" class="back-btn">⬅ Back to Dashboard</a>
+</div>
+
+</body>
+</html>

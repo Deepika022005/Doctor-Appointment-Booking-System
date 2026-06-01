@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doctorstyle.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body class="doctor-page">
+<div class="doctor-container">
+
+<h1 class="page-title">Doctor Dashboard</h1>
+
+<table class="doctor-table">
+<tr>
+    <th>Patient ID</th>
+    <th>Patient Name</th>
+    <th>Phone</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Queue</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for a in appointments %}
+<tr>
+    <td>{{a[1]}}</td>
+    <td>{{a[2]}}</td>
+    <td>{{a[3]}}</td>
+    <td>{{a[4]}}</td>
+    <td>{{a[5]}}</td>
+    <td>{{a[6]}}</td>
+
+    <td>
+        <span class="status {{a[7]}}">{{a[7]}}</span>
+    </td>
+
+    {% if a[7] not in ['Completed','Cancelled'] %}
+    <td class="action-btns">
+        <a class="btn confirm" href="/update_status/{{a[0]}}/Confirmed">Confirm</a>
+        <a class="btn consult" href="/update_status/{{a[0]}}/Consultation">Start</a>
+        <a class="btn complete" href="/update_status/{{a[0]}}/Completed">Done</a>
+        <a class="btn cancel" href="/update_status/{{a[0]}}/Cancelled">Cancel</a>
+    </td>
+    {% else %}
+    <td>—</td>
+    {% endif %}
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+</div>
+</body>
+</html>

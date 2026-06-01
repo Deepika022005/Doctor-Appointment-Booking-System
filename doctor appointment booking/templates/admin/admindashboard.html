@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/adminstyle.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-card">
+
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard-buttons">
+
+<a href="{{ url_for('add_doctors') }}"><button>Add Doctors</button></a>
+
+<a href="{{ url_for('add_disease') }}"><button>Add Disease</button></a>
+
+<a href="{{ url_for('show_doctor')}}"><button>Show Doctors</button></a>
+
+<a href="{{ url_for('show_disease')}}"><button>Show Disease</button></a>
+
+<a href="{{ url_for('view_users') }}"><button>View Users</button></a>
+
+<a href="{{ url_for('view_appointments') }}"><button>View Appointments</button></a>
+
+
+</div>
+
+<div class="logout-space">
+
+<a href="/logout"><button class="logout-btn">Logout</button></a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

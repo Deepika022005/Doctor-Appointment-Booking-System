@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Appointments</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/adminstyle.css') }}">
+</head>
+
+<body>
+
+<div class="admin-page">
+
+    <div class="table-card">
+
+        <h1>All Appointments</h1>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for a in appointments %}
+                <tr>
+                    <td>{{a[0]}}</td>
+                    <td>{{a[1]}}</td>
+                    <td>{{a[2]}}</td>
+                    <td>{{a[3]}}</td>
+                    <td>{{a[4]}}</td>
+                    <td>{{a[5]}} </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        <a href="/admindashboard" class="back-btn">
+            ⬅ Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

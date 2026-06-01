@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Show Diseases</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/adminstyle.css') }}">
+</head>
+<body class="admin-page">
+
+<div class="table-card">
+    <h1>Disease List</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Symptoms</th>
+            <th>Specialist</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for dd in disease %}
+        <tr>
+            <td>{{ dd[0] }}</td>
+            <td>{{ dd[1] }}</td>
+            <td>{{ dd[2] }}</td>
+            <td>{{ dd[3] }}</td>
+
+        <td>
+        <a href="{{ url_for('edit_disease', id=dd[0]) }}">Edit</a>
+        </td>
+
+        <td>
+            <a href="{{ url_for('delete_disease', id=dd[0]) }}"
+            onclick="return confirm('Delete this disease?')">
+            Delete
+            </a>
+        </td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

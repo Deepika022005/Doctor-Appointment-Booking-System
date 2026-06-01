@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Info</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doctorstyle.css') }}">
+</head>
+
+<body class="doctor-page">
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/my_appointments"><button>My Appointments</button></a>
+    <a href="/logout"><button>Logout</button></a>
+</div>
+
+<div class="doctor-container">
+
+    <h1 class="page-title">Find Your Disease</h1>
+
+    {% for d in disease %}
+    <div class="disease-card">
+        <h2 class="disease-name">Disease : {{d[1]}}</h2>
+        <h3 class="disease-specialist">Specialist : {{d[3]}}</h3>
+        <p class="disease-desc">Symptoms : {{d[2]}}</p>
+    </div>
+    {% endfor %}
+
+    <div class="center-btn">
+        <a href="{{url_for('disease')}}">
+            <button class="search-btn">Which Disease You Have ?</button>
+        </a>
+    </div>
+
+</div>
+</body>
+</html>

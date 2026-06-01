@@ -1,0 +1,104 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}HealthCare{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/loginstyle.css') }}"/>
+    <!--Google Fonts-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delius&family=Merienda:wght@300..900&family=Niconne&family=Playfair+Display:ital,wght@0,700;1,700&family=Poetsen+One&family=Yesteryear&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- <div class="navbar">
+      <button>Book Your Appointment</button>
+    </div> -->
+  <div class="marquee">
+  <p>
+    Book doctor appointments anytime, anywhere with ease and confidence.
+    Say goodbye to long queues and waiting hours. Our platform connects you
+    with verified doctors instantly.
+  </p>
+</div>
+
+<!--Vision-->
+
+    <div class="vision">
+      <h1>Our Vision</h1>
+      <p>To become a reliable digital healthcare bridge between doctors and patients worldwide. <br>Big dreams power big systems </p>
+      <img src="{{ url_for('static', filename='image/kk.png') }}" alt="Doctor">
+<!--Mission-->
+    </div>
+    <div class="mision">
+      <h1>Our Mission</h1>
+      <p>
+        To make healthcare access simple, fast, transparent, and affordable through smart digital technology.
+      </p>
+
+    </div>
+    <hr class="line">
+
+    <div class="bodycontent">
+      <div class="content">
+        <h2>Why Choose Us?</h2>
+        <ul type="circle">
+          <li>24/7 Appointment Access</li>
+          <li>Verified & Experienced Doctors</li>
+          <li>Secure & Confidential Data</li>
+          <li>Faster Medical Assistance</li>
+          <li>No More Long Waiting Lines</li>
+          <li>Simple, Smart & Reliable</li>
+        </ul>
+      </div>
+
+      {% block content %}{% endblock %}
+    </div>
+
+    <div class="slider"> <!--outer-->
+      
+      <h1 class="slider-title">Specializations Available</h1>
+
+      <div class="slider-inner">     <!--inner-->
+
+  <img src="{{ url_for('static', filename='image/img1.jpg') }}" class="active" data-text="General Physician">
+  <img src="{{ url_for('static', filename='image/img2.jpg') }}" data-text="Pediatrician">
+  <img src="{{ url_for('static', filename='image/img3.jpg') }}" data-text="Gynecologist">
+  <img src="{{ url_for('static', filename='image/img4.jpg') }}" data-text="Orthopedic">
+  <img src="{{ url_for('static', filename='image/img5.jpg') }}" data-text="Cardiologist">
+  <img src="{{ url_for('static', filename='image/img6.jpg') }}" data-text="Dermatologist">
+  <img src="{{ url_for('static', filename='image/img7.jpg') }}" data-text="Dentist">
+  <img src="{{ url_for('static', filename='image/img8.jpg') }}" data-text="Neurologist">
+  <img src="{{ url_for('static', filename='image/img9.jpg') }}" data-text="Eye Specialist">
+  <img src="{{ url_for('static', filename='image/img10.jpg') }}" data-text="Allergist">
+  <img src="{{ url_for('static', filename='image/img11.jpg') }}" data-text="Gastroenterologist">
+  <img src="{{ url_for('static', filename='image/img12.jpg') }}" data-text="ENT Specialist">
+  <img src="{{ url_for('static', filename='image/img13.jpg') }}" data-text="Rheumatologist">
+
+  <button class="btn left" onclick="change(-1)">❮</button>
+  <button class="btn right" onclick="change(1)">❯</button>
+
+  <div class="dots" id="dots"></div>
+  <div class="caption" id="caption"></div>
+      </div>
+    </div>
+
+  <hr class="line">
+
+<!--About-->
+    <div class="aboutus">
+      <h1>About Our Platform</h1>
+      <p>The Online Doctor Appointment Booking System is a digital healthcare solution designed to simplify the process of finding doctors and booking appointments. Patients can search for doctors based on speciality, location, and availability, while doctors can efficiently manage their schedules. This system saves time, reduces manual work, and improves healthcare accessibility for everyone.</p>
+    </div>
+
+<hr class="line">
+<!--Footer-->
+    <footer>
+      <p>© 2026 Healthcare Care - Online Doctor Appointment Booking System<br>
+All Rights Reserved | Privacy Policy | Terms & Conditions | Contact Us</p>
+    </footer>
+
+    <script src="{{url_for('static',filename='script.js')}}"></script>
+    
+  </body>
+</html>

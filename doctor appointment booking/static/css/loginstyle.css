@@ -1,0 +1,411 @@
+* {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+body {
+    box-sizing: border-box;
+    min-height:100vh;
+    display: flex;
+    flex-direction: column;
+    background-image: url('../image/background12.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: #cccccc;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #000;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3, .vision h1, .aboutus h1 {
+    font-family: 'cursive';
+    font-weight: 700;
+}
+
+/* ===== Marquee ===== */
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 30s linear infinite;
+    color: rgb(255, 30, 30);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+@keyframes scrollText {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* ===== Mission & Vision ===== */
+.mision, .vision {
+    margin: 1rem 2rem 2rem 1rem;
+}
+
+.mision {
+    text-align: end;
+}
+
+.mision p, .vision p {
+    margin: 0rem 2rem 0rem 1rem;
+    font-size: 20px;
+    line-height: 2rem;
+}
+
+/* Vision section images */
+.vision {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.vision h1 {
+    width: 100%;
+    text-align: left;
+    font-family:'cursive';
+    font-size: 36px;
+    color: #100f0f;
+    margin-bottom: 1rem;
+}
+
+.vision img {
+    width: 24%;
+    height: 160px;
+    position: relative;
+    bottom: 1.8rem;
+}
+
+/* ===== Content Section ===== */
+.content {
+    line-height: 2rem;
+    margin: 10px 0 0 3rem;
+    width: 50%;
+}
+
+.content ul li {
+    font-size: 20px;
+}
+
+.content h2 {
+    font-size: 27px;
+}
+
+
+/* ===== Body Content Layout ===== */
+.bodycontent {
+    display: flex;
+    margin-top: 2rem;
+    flex-grow:1;
+}
+
+/* ===== Form Styles ===== */
+.form {
+    width: 40%;
+    border-style: double;
+    border-radius: 15px;
+    border-color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 10px;
+    backdrop-filter: blur(7px);
+    font-family: 'Roboto', sans-serif;
+    font-size: 23px;
+}
+
+.form h2 {
+    margin: 10px;
+    font-family: 'cursive';
+}
+
+.form input {
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    background-color: transparent;
+    font-family: 'Roboto', sans-serif;
+    font-size: 22px;
+}
+
+.form input:focus {
+    outline: none;
+}
+
+.form button {
+    background-color: transparent;
+    width: 120px;
+    height: 25px;
+    border-radius: 10px;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+}
+
+.form a {
+    font-size: 15px;
+    font-family: 'Roboto', sans-serif;
+}
+.login-links{
+    margin-top:10px;
+}
+
+.login-links a{
+    margin:0 15px;
+    font-size:15px;
+}
+/* ===== Lines ===== */
+.line {
+    border-color: rgb(6, 6, 6);
+    margin: 0px 1rem;
+}
+
+/* ===== Slider Section ===== */
+.slider-inner{
+    width: 100%;
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    margin: 20px 0 0 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+.slider h1 {
+    text-align: center;
+    font-family:'cursive';
+    margin-top: 60px;
+    margin-bottom: 40px;
+    font-size: 36px;
+}
+
+.slider img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;              /* hide all images by default */
+    transition: opacity 0.5s ease-in-out;
+    z-index: 1;
+}
+
+.slider img.active {
+    opacity: 1;              /* show only the active image */
+    z-index: 5;
+}
+
+/* ===== Slider Buttons ===== */
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    z-index: 15;
+}
+
+.left { left: 2%; }
+.right { right: 2%; }
+
+/* ===== Slider Dots ===== */
+.dots {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    z-index: 100;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 5px;
+    background: gray;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: white;
+}
+
+/* ===== Slider Caption ===== */
+.caption {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    z-index: 25;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 10px;
+    font-family: 'Roboto', sans-serif;
+    margin-top: auto;
+}
+
+/* ===== About Us Section ===== */
+.aboutus {
+    text-align: center;
+    margin-top: 10px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.aboutus h1 {
+    margin: 10px;
+    font-family: 'cursive';
+}
+
+.aboutus p {
+    text-align: center;
+    line-height: 2rem;
+    margin-top: 10px;
+    font-size: 22px;
+}
+
+/* ===== Responsive Enhancements ===== */
+@media screen and (max-width: 768px) {
+    .vision img {
+        width: 45%;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+
+    .content, .form {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .slider img {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* ===== DOCTOR APPOINTMENT PAGE ===== */
+
+.doctor-page{
+    min-height:100vh;
+    background:url("../image/ADimg01.jpg") center/cover fixed;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Glass Container */
+.doctor-container{
+    width:1000px;
+    padding:50px 40px;;
+    border-radius:25px;
+    backdrop-filter:blur(14px);
+    background:rgba(255,255,255,0.15);
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+/* Title */
+.page-title{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:38px;
+}
+
+/* Search Box */
+.search-box{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.search-box select{
+    padding:10px 18px;
+    border-radius:25px;
+    border:none;
+    font-size:16px;
+}
+
+.search-box button{
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    transform:scale(1.08);
+}
+
+/* Doctor Table */
+.doctor-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.doctor-table th{
+    background:#0072ff;
+    color:white;
+    padding:15px;
+}
+
+.doctor-table td{
+    padding:14px;
+    text-align:center;
+}
+
+.doctor-table tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+/* Book Button */
+.book-btn{
+    padding:8px 18px;
+    border-radius:20px;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    transition:0.3s;
+}
+
+.book-btn:hover{
+    transform:scale(1.1);
+}
+
+/* No Doctor Message */
+.no-doc{
+    text-align:center;
+    color:red;
+    margin-top:20px;
+}
+

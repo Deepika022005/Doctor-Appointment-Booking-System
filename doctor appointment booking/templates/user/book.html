@@ -1,0 +1,36 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doctorstyle.css') }}">
+
+<div class="doctor-page">
+  <div class="booking-card">
+
+    <h1>Book Appointment</h1>
+
+    <form method="POST">
+
+      <label>Select Date:</label>
+      <input type="date" name="date" value="{{ selected_date }}" required>
+
+      <br><br>
+      <label>Select Time:</label><br>
+
+      <div class="time-slots">
+      {% for time in times %}
+          <label class="time-option">
+              <input type="radio" name="time" value="{{ time }}" required>
+              <span>{{ time }}</span>
+          </label>
+          <br>
+      {% endfor %}
+      </div>
+
+      <br>
+      <button type="submit" class="confirm-btn">Confirm Booking</button>
+
+      {% if error %}
+          <p class="error-msg">{{ error }}</p>
+      {% endif %}
+
+    </form>
+
+  </div>
+</div>

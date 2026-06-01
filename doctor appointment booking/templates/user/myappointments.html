@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Appointments</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doctorstyle.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body class="tracking-page">
+
+<div class="navbar">
+    <a href="/my_appointments"><button>My Appointments</button></a>
+    <a href="/logout"><button>Logout</button></a>
+</div>
+
+<div class="doctor-container">
+    <h1 class="page-title">Appointment Tracking</h1>
+
+    <div class="appointments-wrapper">
+
+{% for appt in data %}
+<div class="tracking-card"
+    data-id="{{appt[0]}}"
+    data-status="{{appt[5]}}">
+
+    <h2>{{ appt[1] }}</h2>
+    <h3>{{ appt[2] }} | {{ appt[3] }}</h3>
+    <h4>Your Queue Number : {{ appt[4] if appt[4] else "Not Assigned" }}</h4>
+
+    {% set status = appt[5] %}
+
+    <div class="tracker">
+
+        <div class="step {% if status in ['Booked','Confirmed','Consultation','Completed'] %}active{% endif %}">
+            <div class="circle"></div>
+            <p>Booked</p>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="step {% if status in ['Confirmed','Consultation','Completed'] %}active{% endif %}">
+            <div class="circle"></div>
+            <p>Confirmed</p>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="step {% if status in ['Consultation','Completed'] %}active{% endif %}">
+            <div class="circle"></div>
+            <p>Consultation</p>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="step {% if status == 'Completed' %}active{% endif %}">
+            <div class="circle"></div>
+            <p>Completed</p>
+        </div>
+
+    </div>
+
+    <div class="status-msg">
+        {% if status == "Booked" %}
+            ⏳ Waiting for doctor confirmation
+        {% elif status == "Confirmed" %}
+            ✅ Doctor confirmed. Please wait.
+        {% elif status == "Consultation" %}
+            👨‍⚕️ Doctor is consulting you
+        {% elif status == "Completed" %}
+            🎉 Consultation Completed
+        {% elif status == "Cancelled" %}
+            ❌ Appointment Cancelled
+        {% endif %}
+    </div>
+
+    {% if status != "Cancelled" and status != "Completed" %}
+    <form method="POST" action="/cancel/{{ appt[0] }}">
+        <button class="cancel-btn" onclick="return confirm('Cancel appointment?')">
+            Cancel Appointment
+        </button>
+    </form>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+</div>
+
+</body>
+</html>
