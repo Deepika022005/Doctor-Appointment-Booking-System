@@ -97,7 +97,8 @@ http://127.0.0.1:5000
 
 1.Register page
 Users can create a new account by entering their details. After registration, they can log in to the system.
-  
+  <img width="978" height="511" alt="image" src="https://github.com/user-attachments/assets/f0d40b7a-6f4f-4ae8-a1e7-f2c72833297e" />
+
 2.Login page
 This page allows users to log in to the system by entering their email and password.
  
@@ -174,14 +175,14 @@ Overall, this system reduces time, avoids long waiting queues, and improves heal
 
 ## Future Enhancements :
 
-The system can be improved further by adding:
+### The system can be improved further by adding:
 
-Online Payment Integration
-Video Consultation Facility
-SMS/Email Notifications
-Mobile Application Support (Android/iOS)
-AI-Based Doctor Recommendation System
-Electronic Medical Record (EMR) Integration
+* Online Payment Integration
+* Video Consultation Facility
+* SMS/Email Notifications
+* Mobile Application Support (Android/iOS)
+* AI-Based Doctor Recommendation System
+* Electronic Medical Record (EMR) Integration
 
 
 
